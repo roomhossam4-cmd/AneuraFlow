@@ -5,7 +5,11 @@ from roc_core import auc_roc, roc_curve, bootstrap_auc
 
 t = pd.read_csv('../../results/aneux_dev_table.csv')
 foldcols = [c for c in t.columns if c.startswith('fold_r')]
-feat = [c for c in t.columns if c not in (['row_id', 'y', 'group', 'source'] + foldcols)]
+# The geometric indices are the 170 columns the paper declares. age and male are clinical
+# covariates, not indices, and are excluded here; including them silently made the model a
+# 172-feature model and changed the number this script reports.
+feat = [c for c in t.columns
+        if c not in (['row_id', 'y', 'group', 'source', 'age', 'male'] + foldcols)]
 X = t[feat].astype(float).values
 y = t.y.values.astype(int)
 
@@ -26,8 +30,12 @@ def fit(Xtr, ytr, C=0.1):
         reg = 0.5 * np.sum(w[1:] ** 2)
         p = 1 / (1 + np.exp(-z))
         g = np.empty_like(w)
-        g[0] = (p - ytr).sum()
-        g[1:] = Z.T @ (p - ytr) + w[1:]
+        # The objective is C * sum(logloss) + 0.5 * ||w||^2, so the gradient of the data term
+        # carries the same C as the objective. The earlier version scaled the objective by C and
+        # left the gradient unscaled, so L-BFGS-B followed a gradient that did not belong to the
+        # function it was minimising and the declared C was not the effective regularisation.
+        g[0] = C * (p - ytr).sum()
+        g[1:] = C * (Z.T @ (p - ytr)) + w[1:]
         return C * ll.sum() + reg, g
 
     r = minimize(obj, np.zeros(d + 1), jac=True, method='L-BFGS-B',
