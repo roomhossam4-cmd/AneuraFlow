@@ -1,0 +1,25 @@
+{
+  "splits": [
+    {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "accuracy_at_0.5": 0.7261904761904762,
+      "accuracy_at_youden": 1.0,
+      "sensitivity_at_spec90": 1.0,
+      "n_val": 84,
+      "n_val_aneurysm": 23,
+      "member_roc_aucs": [
+        1.0
+      ],
+      "eval": "final epoch",
+      "split": "split"
+    }
+  ],
+  "split_mode": "patient",
+  "model": "pointnet2",
+  "tta": 1,
+  "ensemble": 1,
+  "channels": 6,
+  "labels_shuffled": false,
+  "metric_note": "roc_auc etc. are measured at the FINAL epoch, no best-epoch selection; accuracy_at_youden and sensitivity_at_spec90 tune their threshold on the same val fold (mildly optimistic)"
+}

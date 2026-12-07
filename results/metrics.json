@@ -1,0 +1,71 @@
+{
+  "splits": [
+    {
+      "roc_auc": 0.9869024665913171,
+      "pr_auc": 0.9616717392232347,
+      "accuracy_at_0.5": 0.9297423887587822,
+      "accuracy_at_youden": 0.955503512880562,
+      "sensitivity_at_spec90": 0.9662921348314607,
+      "n_val": 427,
+      "n_val_aneurysm": 89,
+      "best_val_roc_auc": 0.9869024665913171,
+      "split": "fold1"
+    },
+    {
+      "roc_auc": 0.9757869249394673,
+      "pr_auc": 0.8998141678433584,
+      "accuracy_at_0.5": 0.9365853658536586,
+      "accuracy_at_youden": 0.8902439024390244,
+      "sensitivity_at_spec90": 0.8928571428571429,
+      "n_val": 410,
+      "n_val_aneurysm": 56,
+      "best_val_roc_auc": 0.9757869249394673,
+      "split": "fold2"
+    },
+    {
+      "roc_auc": 0.9852007530977713,
+      "pr_auc": 0.9394810248592131,
+      "accuracy_at_0.5": 0.93,
+      "accuracy_at_youden": 0.9175,
+      "sensitivity_at_spec90": 0.9855072463768116,
+      "n_val": 400,
+      "n_val_aneurysm": 69,
+      "best_val_roc_auc": 0.9852007530977713,
+      "split": "fold3"
+    },
+    {
+      "roc_auc": 0.9774288986447796,
+      "pr_auc": 0.9062165726090547,
+      "accuracy_at_0.5": 0.92,
+      "accuracy_at_youden": 0.91,
+      "sensitivity_at_spec90": 0.9516129032258065,
+      "n_val": 400,
+      "n_val_aneurysm": 62,
+      "best_val_roc_auc": 0.9774288986447796,
+      "split": "fold4"
+    },
+    {
+      "roc_auc": 0.9801255801255802,
+      "pr_auc": 0.8951208226477283,
+      "accuracy_at_0.5": 0.9123711340206185,
+      "accuracy_at_youden": 0.9097938144329897,
+      "sensitivity_at_spec90": 0.9818181818181818,
+      "n_val": 388,
+      "n_val_aneurysm": 55,
+      "best_val_roc_auc": 0.9801255801255802,
+      "split": "fold5"
+    }
+  ],
+  "split_mode": "patient",
+  "model": "pointnet2",
+  "tta": 8,
+  "ensemble": 1,
+  "best_val_roc_auc_mean": 0.9810889246797831,
+  "best_val_roc_auc_std": 0.004316003407076113,
+  "pr_auc_mean": 0.9204608654365177,
+  "pr_auc_std": 0.02581242472502351,
+  "accuracy_at_youden_mean": 0.9166082459505154,
+  "accuracy_at_youden_std": 0.02144211283939061,
+  "sensitivity_at_spec90_mean": 0.9556175218218806,
+  "sensitivity_at_spec90_std": 0.033611663805926756
+}

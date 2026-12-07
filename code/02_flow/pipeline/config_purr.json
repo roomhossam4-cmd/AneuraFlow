@@ -1,0 +1,36 @@
+{
+  "case": {
+    "id": "ICA007",
+    "source": "purr_mri_npz",
+    "path": "/downloads/pinn/purr/ICA007_mri.npz",
+    "phase": "peak"
+  },
+  "detect": {
+    "ckpt_dir": "weights/model1",
+    "patch_radius_mm": 4.0,
+    "n_patches": 16,
+    "tta": 8,
+    "seed": 7
+  },
+  "flow": {
+    "steps": 1500,
+    "nfreq": 24,
+    "width": 128,
+    "layers": 4,
+    "sigma": 4.0,
+    "lr": 0.001,
+    "batch": 2048,
+    "test_frac": 0.25,
+    "seed": 0
+  },
+  "risk": {
+    "mode": "trained",
+    "weights": "weights/risk_head.pt",
+    "patient": {
+      "age": 58,
+      "size_mm": 7.0,
+      "aspect_ratio": 1.4
+    }
+  },
+  "out_dir": "out"
+}
