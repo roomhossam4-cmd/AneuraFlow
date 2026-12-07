@@ -1,6 +1,6 @@
 # AneuraFlow
 
-AneuraFlow is a research pipeline for cerebral aneurysms: it finds aneurysm-shaped patches on a vessel surface from a point cloud, reconstructs blood velocity and wall shear stress from sparse measurements, and scores rupture risk from geometry. It was built between 28 November and 5 December 2026 as a single-person project, and every number below was measured on public data with the code in this repository. It is a research tool: nothing here is a medical device, and nothing here is a diagnosis.
+AneuraFlow is a research pipeline for cerebral aneurysms: it finds aneurysm-shaped patches on a vessel surface from a point cloud, reconstructs blood velocity and wall shear stress from sparse measurements, and scores rupture risk from geometry. It was built as a single-person project, and every number below was measured on public data with the code in this repository. It is a research tool: nothing here is a medical device, and nothing here is a diagnosis.
 
 ## Pipeline stages
 
