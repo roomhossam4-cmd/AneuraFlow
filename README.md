@@ -70,7 +70,7 @@ Rupture, AneuX:
 | Geometry arm, held out (152 rows, used once) | **0.741** [0.657, 0.825] |
 | Published reference pipeline, same cohort | 0.743 |
 | Geometry arm on external CMHA | 0.551 [0.426, 0.670] |
-| Geometry arm recomputed from the released table | 0.768 [0.728, 0.806] |
+| Geometry arm recomputed from the released table | 0.7717 [0.7301, 0.8097] |
 
 Twelve size and shape scalars alone reach 0.779, which is why the paper calls the 170-index published set a redundant description of size and shape rather than 170 independent measurements.
 
